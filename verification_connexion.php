@@ -7,7 +7,7 @@
             header("location:connexion.php");
             exit();
         }
-        if(isset($_SESSION["user_name"]) && !empty($_SESSION["user_name"] && isset($_SESSION["profil"]) && !empty($_SESSION['profil']))){
+        if(isset($_SESSION["user_name"]) && !empty($_SESSION["user_name"] && isset($_SESSION["profil"]) && !empty($_SESSION['profil']) && isset($_SESSION['statut']))){
             $user_name = $_SESSION["user_name"];
             $logo = $_SESSION['profil'];
             $sql = $pdo->prepare('SELECT email FROM user WHERE full_name = :full_name');
@@ -39,6 +39,7 @@
     <link rel="stylesheet" href="css/header_responsive copy.css">
     <link rel="stylesheet" href="css/vérif_connexion.css">
     <link rel="stylesheet" href="css/verif_connexion_responsive.css">
+    <link rel="stylesheet" href="css/contact.css">
 </head>
 <body>
      <header>
@@ -46,6 +47,7 @@
      </header>
 
     <main>
+        <input type="text" id="statut" style="position: absolute; top:0; left 0;" value="<?php echo htmlspecialchars($_SESSION['statut']) ?>">
         <div class="verif_container">
             <fieldset>
                 <legend style="border:none" align="center">
@@ -55,11 +57,11 @@
                 <form action="#" method="post" align="center" id="form">
                     <table>
                         <thead>
-                            <caption><h3>Entrer le code reçue a <span id="adresse" style="color: goldenrod;"> <?php echo $email_cript; ?></span> a fin que nous vérifions que c'est bien vous qui voullez vous connecter</h3></caption>
+                            <caption><h3 style="text-align: justify;">Entrer le code reçue a <span id="adresse" style="color: goldenrod;"> <?php echo $email_cript; ?></span> a fin que nous vérifions que c'est bien vous qui voullez vous connecter.</h3></caption>
                         </thead>
                         <tbody>
                             <tr>
-                                <td><input type="text" placeholder="********" title="Entrer le mots de passe que nous vous avons envoyer par Email" required></td>
+                                <td style="width:100%;"><input style="width:100%; padding:10px; font-size:larger;" type="text" placeholder="********" title="Entrer le mots de passe que nous vous avons envoyer par Email" maxlength="9" autofocus required></td>
                             </tr>
                             <tr>
                                 <td><p id="verif_coment"></p></td>
@@ -68,13 +70,14 @@
                                 <td class="submit">
                                      
                                     <button type="button" id="back" style="color: black;">Retour</button>
-                                    <input type="submit" value="Verifier"></td>
+                                    <button type="submit">Soumettre</button>
+                                </td>
                             </tr>
                         </tbody>
                     </table>                    
                 </form>
             </fieldset>
-        </div>
+        </div><br>
     </main>
 
     <footer >

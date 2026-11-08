@@ -9,9 +9,6 @@ body{
     color: goldenrod;
     border: none;
 }
-main{
-    height:80vh;
-}
 .color fieldset{
     background-color: gray;
 }
@@ -30,36 +27,6 @@ legend{
     background-color: #808080fc;
     box-shadow: 0 0 3px 3px #33d17a;
     color: white;
-}
-.content_1{ 
-    width: 100%;
-    height: 76vh;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-}
-input,#statut{
-    width:70%;
-}
-input,button{
-    padding: 10px;
-    border-radius: 5px;
-    border: none;
-    transform: scale(1);
-    transition: .5s;
-}
-[type="submit"]:hover,#back_1:hover,[type="button"]:hover{
-    transform: scale(1.1);
-    transition: .5s;
-    box-shadow: 0 0 2px 2px ;
-}
-[type="submit"],#back_1,[type="button"]{
-    background-color: #33d17a;
-    color: white;
-    font-weight: bold;
-    cursor: pointer;
-    width: 175px;
-    border-radius: 0px 50px 80px 20px ;
 }
 .sub_color{
     animation: color 2s linear infinite;
@@ -88,26 +55,6 @@ input,button{
     }
 
 }
-.rotation{
-    width: 20px;
-    height: 20px;
-    background-color: black;
-    position: relative;
-    left: 250px;
-    top: -50px;
-    border-radius: 50%;
-    animation: rotate 1s linear infinite;
-    background-color: transparent;
-    border-top: 2px solid white;
-}
-@keyframes rotate {
-    from {
-        transform: rotate(0deg);
-    }
-    to {
-        transform: rotate(360deg);
-    }
-}
 .none{
     display: none;
 }
@@ -131,9 +78,6 @@ footer{
 }
 .color fieldset{
     box-shadow: 0px 0px 3px 3px white;
-}
-input{
-    text-align: left;
 }
 [type="submit"],[type="button"]{
     text-align: center;
@@ -304,4 +248,8 @@ table{
 }
 .serie{
     z-index:-0.5;
+}
+.navigation{
+    display: flex;
+    justify-content: space-around;
 }

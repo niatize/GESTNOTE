@@ -5,7 +5,6 @@
     --header_and_footer:#fafafa;
     box-sizing: border-box;
     font-family: sans-serif;
-    text-align: center;
 }
 body{
     overflow-x: hidden;
@@ -16,6 +15,7 @@ header{
     top: 0;
     left: 0;
     right: 0;
+    height: 20px;
     z-index: 2;
 }
 .header_container{
@@ -27,10 +27,12 @@ header{
     background-color: var(--header_and_footer);
     box-sizing: border-box;
     box-shadow: 0 0 3Px 1px;
+    height: 80px;
 }
 .logo{
     width: 5vw;
     background: none;
+    height: 80px;
 }
 #logo_2{
     display: none;
@@ -60,24 +62,53 @@ ul{
     display: flex;
     justify-content: space-around;
     background-color: transparent;
+    align-items: center;
 }
 li{
     list-style: none;
     background-color: transparent;
+    position:relative;
 }
 a{
     text-decoration: none;
     color: black;
     background-color: transparent;
 }
-a:hover{
-    background-color: #80808086;
-    border-radius: 10px 5px;
+.connexion{
+    background-color: #00a2ff;
     padding: 10px;
+    font-size:larger;
+    text-align: center;
+    border-radius: 10px;
+    transform: scale(1);
+    transition :.3s ease;
+}
+.connexion:hover{
+    background-color: brown;
     transform: scale(1.1);
-    transition: .5s;
-    box-sizing: border-box;
-box-shadow: 0 0 2px 2px gold;
+    transition :.3s ease;
+    a{
+        color: goldenrod;
+    }
+}
+.connexion a::before{
+    content:none !important;
+}
+header a:hover{
+    color: goldenrod;
+}
+header a::before{
+    content: '';
+    width: 0;
+    height: 2px;
+    position: absolute;
+    bottom:0;
+    left:0;
+    transition: all .3s ease;
+    background-color: red !important;
+}
+a:hover::before{
+    width: 100%;
 }
 footer{
     width:100%;
@@ -97,6 +128,9 @@ footer{
 }
 .color *{
     color: white;
+}
+.main{
+    margin-top: 60px;
 }
 .color main,.color footer{
     background-color: #000000;

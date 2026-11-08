@@ -14,7 +14,7 @@
      <header>
         <?php require_once("header.php") ?>
      </header>
-
+<br><br><br>
     <h1>démonstration</h1>
 
     
@@ -29,5 +29,6 @@
     <script src="JS/header.js" defer></script>
     <script src="JS/index.js" defer></script>
     <script src="JS/color_pages.js" defer></script>
+    <script src="JS/contact.js"></script>
 </body>
 </html> 

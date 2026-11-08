@@ -108,14 +108,13 @@ if($_SERVER['REQUEST_METHOD']=='POST' && isset($_POST['submit'])){
     <link rel="stylesheet" href="css/header_footer.css">
     <link rel="stylesheet" href="css/header_responsive copy.css">
     <link rel="stylesheet" href="css/inscription.css">
+    <link rel="stylesheet" href="css/contact.css">
 </head>
 <body>
      <header>
         <?php require_once("header.php") ?>
      </header>
-     <main>
-
-        <h1>Inscrivez vous</h1><br>
+     <main class="container">
                <form action="" method="post" enctype="multipart/form-data">
                     <div class="parent" id="div_1">
                         <fieldset>
@@ -135,7 +134,7 @@ if($_SERVER['REQUEST_METHOD']=='POST' && isset($_POST['submit'])){
                                         <td><input type="password" id="password_verif" placeholder="confirmer le mot de passe" required></td>
                                     </tr>
                                     <tr>
-                                    <td colspan="2" align="center"><input type="button" value="SUIVANT" id="suivant_1"></td> 
+                                    <td colspan="2" align="center"><button type="button" value="SUIVANT" id="suivant_1">SUIVANT</button></td> 
                                     </tr>
                                 </tbody>
                             </table>
@@ -161,21 +160,25 @@ if($_SERVER['REQUEST_METHOD']=='POST' && isset($_POST['submit'])){
                                         <td>Statut :</td>
                                         <td>
                                             <select name="statut" id="statut" autofocus required>
-                                                <option value="Administrareur">Administrareur</option>
+                                                <option value="Administrateur">Administrareur</option>
                                                 <option value="Élève">élève</option>
                                                 <option value="Professeur">Professeur</option>
                                             </select>
                                         </td>
                                     </tr>
                                     <tr>
-                                    <td><button type="button" class="retour" id="return_1">RETOUR</button></td> 
-                                    <td>
-                                        <input type="button" value="SUIVANT" id="suivant_2"></td>
+                                    <td colspan="2">
+                                        <div class="navigation">
+                                            <button type="button" class="retour" id="return_1">RETOUR</button>
+                                            <button type="button" value="SUIVANT" id="suivant_2">SUIVANT</button>  
+                                        </div>
+                                        
+                                    </td>
                                     </tr>
                                 </tbody>
                             </table>
-                        </fieldset><br><br>
-                    </div><br><br>
+                        </fieldset>
+                    </div>
 
 
                     <div class="parent div_3" id="div_3">
@@ -189,7 +192,7 @@ if($_SERVER['REQUEST_METHOD']=='POST' && isset($_POST['submit'])){
                                     </tr>
                                     <tr id="image_de_profile" style="display: none;" >
                                         <td colspan="2" align="center">
-                                            <img src="" alt="" id="logo_profile" style="height: 100px;  object-fit: cover;width: 100px; border-radius: 50%;"><br>
+                                            <img src="" alt="" id="logo_profile" style="height: 100px;  object-fit: cover;width: 100px; border-radius: 50%;">
                                             <strong id="nom_de_l_utilisateur"></strong>
                                         </td>
                                     </tr>
@@ -212,18 +215,19 @@ if($_SERVER['REQUEST_METHOD']=='POST' && isset($_POST['submit'])){
                                             </select>
                                         </td>
                                     </tr>
-                                    <td><br>
-                                        <button type="button" class="retour" id="return_2" style="margin-top: 20px;">RETOUR</button><br>
-                                    </td>
-                                        <td>
-                                            <input type="submit" name="submit" value="TERMINER" style="margin-top: 30px;">
+                                    <td colspan="2">
+                                        <div class="navigation">
+                                            <button type="button" class="retour" id="return_2" style="margin-top: 20px;">RETOUR</button>
+                                            <button type="submit" name="submit" value="TERMINER" style="margin-top: 30px;">TERMINER</button>
+                                        </div>
+
                                         </td> 
                                     </tr>
                                 </tbody>
                             </table>
                         </fieldset>
                     </div>
-               </form><br>
+               </form>
      </main>
 
     <footer >

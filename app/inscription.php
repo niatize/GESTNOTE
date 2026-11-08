@@ -15,7 +15,7 @@ if (session_status() === PHP_SESSION_NONE) {
     // Connexion à la base de données
     require_once "../data_base.php";
 
-    if (isset($_SESSION["user_name"]) && isset($_SESSION["profil"])) {
+    if (isset($_SESSION["user_name"]) && isset($_SESSION["profil"]) && $_SESSION["statut"] === "Administrateur") {
         $user_name = $_SESSION["user_name"];
         $profil = $_SESSION['profil'];
         $tab_name = explode(" ", $user_name);
@@ -113,6 +113,10 @@ if (session_status() === PHP_SESSION_NONE) {
                 echo "<script>alert('Veuillez remplir tous les champs !');</script>";
             }
         }
+    }else{
+        echo'<script>alert("Vous ne pouvez pas accéder a cette page")
+        window.location.href = "../connexion.php"
+        </script>';
     }
 }   
 ?>
@@ -144,10 +148,10 @@ if (session_status() === PHP_SESSION_NONE) {
             <div class="nav_bar" id="nav_bar" style="background-color: transparent;">
                 <nav id="nav" style="background-color: transparent;">
                     <ul id="ul" class="ul" style="background-color: transparent;">
-                        <li id="li" class="li"><a href="acceuil_app.php"style="background-color: transparent;">ACCEUIL</a></li>
-                        <li class="li"><a href="historique.php" style="background-color: transparent;">HISTORIQUE</a></li>
+                        <li id="li" class="li"><a href="acceuil_app.php" style="background-color: transparent;">ACCEUIL</a></li>
+                        <li class="li"><a href="historique.php" style="background-color: transparent;">ADMINISTRATION</a></li>
                         <li class="li"><a href="inscription.php" id="a" style="background-color: transparent;">INSCRIPTIONS D'ÉLÈVES</a></li>
-                        <li class="li"><a href="saisi.php" style="background-color: transparent;">SAISIR LES NOTES</a></li>
+                        <li class="li"><a href="#" style="background-color: transparent;">SAISIR LES NOTES</a></li>
                         <li class="li"><a href="suivis.php" style="background-color: transparent;">SUIVIS DES NOTES</a></li>
                         <li class="li"><a href="inprimer.php" style="background-color: transparent;">IMPRIMER</a></li>
                         <li class="li"><a href="parent.php" style="background-color: transparent;">RESULTAT</a></li>

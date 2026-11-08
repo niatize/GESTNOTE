@@ -15,7 +15,7 @@
                     <li><a href="index.php">ACCEUIL</a></li>
                    <li><a href="démo.php">DEMO</a></li>
                     <li><a href="contact.php">CONTACT</a></li>
-                    <li><a href="connexion.php">CONNEXION</a></li>
+                    <li class="connexion"><a href="connexion.php">CONNEXION</a></li>
                     
                         <li id="moon">
                             <span class="sun_moon" id="Thème">Thème sombre</span>

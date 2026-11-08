@@ -2,6 +2,7 @@
 @media (max-width:1000px) {
 a,.sun_moon{
     font-weight: bolder;
+    width: fit-content;
 }
 #Thème{
     padding: 10px;
@@ -45,9 +46,9 @@ li{
 }
 .header_box_2{
     position: absolute;
-    top: 11.7vh;
+    top: 80px;
     right: 0;
-    height: 94vh;
+    height: 800px;
     width: 50vw;
     color: white;
     background-color: #f0f8ffab;

@@ -6,12 +6,15 @@ if (session_status() === PHP_SESSION_NONE) {
 $user_name = "Utilisateur";
 $profil = "image/default_user.png";
 
-if (isset($_SESSION["user_name"]) && !empty($_SESSION["user_name"])) {
+if (isset($_SESSION["user_name"]) && !empty($_SESSION["user_name"]) && $_SESSION["statut"] === "Administrateur" ) {
     $user_name = $_SESSION["user_name"];
     $tab_name = explode(" ", $user_name);
     $user_name = $tab_name[0];
 }else{
-    header('location: ../connexion.php');
+
+        echo'<script>alert("Vous ne pouvez pas accéder a cette page")
+        window.location.href = "../connexion.php"
+        </script>';
 }
 
 if (isset($_SESSION["profil"]) && !empty($_SESSION["profil"])) {
@@ -47,9 +50,9 @@ if (isset($_SESSION["profil"]) && !empty($_SESSION["profil"])) {
                 <nav id="nav" style="background-color: transparent;">
                     <ul id="ul" class="ul" style="background-color: transparent;">
                         <li id="li" class="li"><a href="acceuil_app.php" id="a" style="background-color: transparent;">ACCEUIL</a></li>
-                        <li class="li"><a href="historique.php" style="background-color: transparent;">HISTORIQUE</a></li>
+                        <li class="li"><a href="historique.php" style="background-color: transparent;">ADMINISTRATION</a></li>
                         <li class="li"><a href="inscription.php"style="background-color: transparent;">INSCRIPTIONS D'ÉLÈVES</a></li>
-                        <li class="li"><a href="saisi.php" style="background-color: transparent;">SAISIR LES NOTES</a></li>
+                        <li class="li"><a href="#" style="background-color: transparent;">SAISIR LES NOTES</a></li>
                         <li class="li"><a href="suivis.php" style="background-color: transparent;">SUIVIS DES NOTES</a></li>
                         <li class="li"><a href="inprimer.php" style="background-color: transparent;">IMPRIMER</a></li>
                         <li class="li"><a href="parent.php" style="background-color: transparent;">RESULTAT</a></li>

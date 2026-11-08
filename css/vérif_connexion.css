@@ -33,12 +33,6 @@ input,button{
     text-align: left;
     padding: 5px;
 }
-[type="submit"],button{
-    border: none;
-    border-radius: 10px 0px 10px 0px;
-    background-color: #09ff9d;
-    transition: .5s;
-}
 [type="submit"]:hover{
     cursor: pointer;
     transform: scale(1.1);
@@ -68,7 +62,7 @@ legend{
     padding: 10px;
     font-weight: bold;
     background-color: none;
-    background-color: #808080cf;
+    background-color: transparent !important;
     color: white;
 }
 .image{
@@ -76,7 +70,7 @@ legend{
     height: 100px;
     box-sizing: border-box;
     border-radius: 100%;
-    box-shadow: 0 0 3px 3px #33d17a;
+    box-shadow: 0 0 10px .5px #33d17a79;
 }
 .color legend{
     background-color: transparent;

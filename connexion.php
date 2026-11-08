@@ -10,12 +10,13 @@ if(isset($_SERVER['REQUEST_METHOD']) && $_SERVER['REQUEST_METHOD'] == "POST" && 
                 $user_name = trim($_POST["user_name"]);
 
                 try{
-                    $sql = $pdo->prepare("SELECT full_name,pass_word,profil FROM user WHERE full_name = :full_name");
+                    $sql = $pdo->prepare("SELECT full_name,pass_word,profil,statut FROM user WHERE full_name = :full_name");
                     $sql->execute(array("full_name"=>$user_name));
                     $user = $sql->fetch(PDO::FETCH_ASSOC);
                     if($user && password_verify($password,$user["pass_word"])){
                     $_SESSION["user_name"] = $user_name;
-                    $_SESSION["profil"] = $user['profil'];    
+                    $_SESSION["profil"] = $user['profil'];
+                    $_SESSION["statut"] = $user['statut'];
                     session_write_close();
                     header('location: verification_connexion.php');
                         exit();
@@ -45,6 +46,7 @@ if(isset($_SERVER['REQUEST_METHOD']) && $_SERVER['REQUEST_METHOD'] == "POST" && 
     <link rel="stylesheet" href="css/header_responsive copy.css">
     <link rel="stylesheet" href="css/connexion.css">
     <link rel="stylesheet" href="css/connexion_responsive.css">
+    <link rel="stylesheet" href="css/contact.css">
 </head>
 <body>
      <header>
@@ -53,40 +55,41 @@ if(isset($_SERVER['REQUEST_METHOD']) && $_SERVER['REQUEST_METHOD'] == "POST" && 
     <main>
     <div class="content_1" id="contenue_1">
             <fieldset class="fieldset">
-                <legend align="center" style="border-radius: 50%;">
-                    <svg xmlns="http://www.w3.org/2000/svg" class="svg"
-                    width="44" height="44" viewBox="0 0 24 24"
-                     fill="none" stroke="#33d17a" stroke-width="2" 
-                     stroke-linecap="round" stroke-linejoin="round"
-                      class="lucide lucide-user-key-icon lucide-user-key">
-                      <path d="M20 11v6"/><path d="M20 13h2"/>
-                      <path d="M3 21v-2a4 4 0 0 1 4-4h6a4 4 0 0 1 2.072.578"/>
-                      <circle cx="10" cy="7" r="4"/><circle cx="20" cy="19" r="2"/>
-                    </svg>
-                </legend>
                 <form action="#" id="connexion_form" method="post">
                     <table>
-                    <thead align="center"><th colspan="2" style="color: #00bbff;padding: 10px;margin :5px; font-weight: bolder; font-size: larger;">CONNECTEZ-VOUS</th></thead>
+                    <thead align="center">
+                        <th colspan="2" style="padding: 10px;"><p class="p1">CONNECTEZ-VOUS</p></th></thead>
                         <tr>
                             <td><label for="user_name">Nom d'utilisateur:</label></td>
+                            
+                        </tr>
+                        <tr>
                             <td><input type="text" id="user_name" name="user_name" placeholder="nom utilisateur" required></td>
                         </tr>
                         <tr>
-                            <td><label for="password">Mot de passe:</label></td>
-                            <td><input type="password" id="password" name="password" placeholder="mot de passe" required></td>
+                            <td class="input"><label for="password">Mot de passe:</label></td>
+                            
                         </tr>
                         <tr>
+                            <td class="input"><input type="password" id="password" name="password" placeholder="mot de passe" required></td>
+                        </tr>
+
+                    </table>
+                    <table>
+                        <tr>
                             <td><label for="loock_password">Voir le mot de passe</label></td>
-                            <td><input type="checkbox" id="loock_password" name="loock_password" placeholder="mot de passe utilisateur"></td>
+                            <td style="text-align: right;"><input type="checkbox" id="loock_password" name="loock_password" placeholder="mot de passe utilisateur"></td>
                         </tr>
                         <tr>
                             <td colspan="2">
-                                Je n'ai pas de compte ? <a href="#" id="a" >Créer un compte !</a>
+                                <label for="a">Je n'ai pas de compte ?</label> 
                             </td>
+                            <td><a href="#" id="a">Créer un compte !</a></td>
                         </tr>
                         <tr>
-                            <td colspan="2" align="center">
-                                <input type="submit" id="sub" value="SE CONNECTER" name="envoyer"></td>
+                            <td colspan="3" align="center">
+                                <button type="submit" id="sub" name="envoyer">SE CONNECTER</button>
+                            </td>
                         </tr>
                     </table>
                             <div class="rotate" id="rotate"></div>
@@ -108,8 +111,8 @@ if(isset($_SERVER['REQUEST_METHOD']) && $_SERVER['REQUEST_METHOD'] == "POST" && 
 
     <script src="JS/header.js" defer></script>
     <script src="JS/color_pages.js" defer></script>
-    <script src="JS/connexion.js" defer></script>
     <script src="JS/script.js"></script>
     <script src="JS/password.js"></script>
+    <script src="JS/connexion.js" defer></script>
 </body>
 </html>

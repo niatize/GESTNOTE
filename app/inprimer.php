@@ -3,12 +3,16 @@ if (session_status() === PHP_SESSION_NONE) {
     session_start();
 }
 
-    if (isset($_SESSION["user_name"]) && isset($_SESSION["profil"]) ){
+    if (isset($_SESSION["user_name"]) && isset($_SESSION["profil"]) && $_SESSION["statut"] === "Administrateur" ){
         $user_name = $_SESSION["user_name"];
         $profil= $_SESSION['profil'];
         $tab_name = explode(" ",$user_name);
         $user_name = $tab_name[0];
     }else{
+
+        echo'<script>alert("Vous ne pouvez pas accéder a cette page")
+        window.location.href = "../connexion.php"
+        </script>';
         $user_name = "Mon profil";
     }
 
@@ -41,9 +45,9 @@ if (session_status() === PHP_SESSION_NONE) {
                 <nav id="nav" style="background-color: transparent;">
                     <ul id="ul" class="ul" style="background-color: transparent;">
                         <li id="li" class="li"><a href="acceuil_app.php" style="background-color: transparent;">ACCEUIL</a></li>
-                        <li class="li"><a href="historique.php" style="background-color: transparent;">HISTORIQUE</a></li>
-                        <li class="li"><a href="inscription.php"  style="background-color: transparent;">INSCRIPTIONS D'ÉLÈVES</a></li>
-                        <li class="li"><a href="saisi.php" style="background-color: transparent;">SAISIR LES NOTES</a></li>
+                        <li class="li"><a href="historique.php" style="background-color: transparent;">ADMINISTRATION</a></li>
+                        <li class="li"><a href="inscription.php"style="background-color: transparent;">INSCRIPTIONS D'ÉLÈVES</a></li>
+                        <li class="li"><a href="#" style="background-color: transparent;">SAISIR LES NOTES</a></li>
                         <li class="li"><a href="suivis.php" style="background-color: transparent;">SUIVIS DES NOTES</a></li>
                         <li class="li"><a href="inprimer.php" id="a" style="background-color: transparent;">IMPRIMER</a></li>
                         <li class="li"><a href="parent.php" style="background-color: transparent;">RESULTAT</a></li>
@@ -63,31 +67,18 @@ if (session_status() === PHP_SESSION_NONE) {
 
         </div>
     </header>
-    <main id="main"><br>
-        <div class="content_2" id="content_2" style="position: relative;">
-            <span class="back" id="back">←</span>
-            <div class="profile" align="center">
-                <div class="user_log" align="center" style="background-color: transparent;"><img src="/image/telegram-svgrepo-com.svg" class="logo_profile" alt=""><br><input type="text" name="nom_user" id="" style="border: none;background-color: transparent;" placeholder="NOM UTILISATEUR"></div>
-                <div class="user_name"><span id="user_name"></span>
-                </div>
-            </div>
-            <div class="theme">
-
-                        <ul>
-                         <li id="moon" style="cursor: pointer;" class="thème">Thème sombre
-                        </li>
-                        <li id="sun" class="thème">thème clair
-                        </li>
-
-                    </ul>
-            </div>
-        </div>
+    <main id="main">
+        <?php include 'div_2.php'; ?>
         <div class="content_1" id="content_1">
 
         <h1>Hello word !!!</h1>
         
 
         </div>
+        <br>
     </main>
+    <footer id="footer" style="margin-top: -40px;">
+        <?php require_once "footer.php"; ?>
+    </footer>
 </body>
 </html>

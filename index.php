@@ -19,13 +19,12 @@
 
 
 
-    <main class="main">
+    <main class="main"><br>
         <h1>Bienvenue a la page d'acceuil du Gestionnaire de Note scolaire</h1><br>
-        <section >
-
+        <section class="section">
             <div class="container">
                 <div class="child">
-                    <h3>FACILITER VOTRE VIE EN GÉRANT VOS NOTES SCOLAIRES SANS EFFORT</h3>
+                  <h3>GÉREZ VOS NOTES SCOLAIRES SANS EFFORT</h3>
 Finie la corvée des bulletins scolaires. Avec GESTNOTE, calculez les moyennes et générez vos rapports en quelques
                      clics. Explorez la démo ou connectez-vous pour commencer !                    <div class="but">
                         <button type="button" class="button" id="ifo_button" onclick="demo()">VOIR LA DÉMO</button>
@@ -34,6 +33,10 @@ Finie la corvée des bulletins scolaires. Avec GESTNOTE, calculez les moyennes e
             <div class="child child_2" id="content_1">
                 <img src="image/OriceftStudents2.png" alt="" class="img">
             </div> 
+                </div>
+            
+            <div class="container">
+
                 <div class="child">
                     <h3>Connection</h3>
                     connectez-vous pour vivre une expérience inoubliable avec GestNote
@@ -48,7 +51,23 @@ Finie la corvée des bulletins scolaires. Avec GESTNOTE, calculez les moyennes e
                     <div class="but">
                         <button type="button" class="button" id="contact">Nous contacter</button> 
                     </div>
-                </div>
+            </div>
+        </section>
+        <section class="stats_sections">
+
+            <div class="stat_card">
+                <span class="stat_number">100%</span>
+                <span class="stat_label">Numérisé &amp; Sécurisé</span>
+            </div>
+            <div class="stat_card">
+                <span class="stat_number">24/7</span>
+                <span class="stat_label">Accès Enseignants</span>
+            </div>
+            <div class="stat_card">
+                <span class="stat_number">1 Clic</span>
+                <span class="stat_label">Impression Groupée</span>
+            </div>
+    
         </section><br><br>
 
 

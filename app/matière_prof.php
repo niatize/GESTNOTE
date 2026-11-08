@@ -37,6 +37,7 @@ if (session_status() === PHP_SESSION_NONE) {
     <link rel="stylesheet" href="css/mat_peof.css">
     <link rel="stylesheet" href="../css/header_footer.css">
     <link rel="stylesheet" href="../css/header_responsive copy.css">
+    <link rel="stylesheet" href="../css/contact.css">
 </head>
 <body>
     <header>

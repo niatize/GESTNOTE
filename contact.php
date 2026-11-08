@@ -17,15 +17,54 @@
 
 
     <main>
-                <div class="container"><br>
+                <div class="container"><br><br>
                 <fieldset id="form" class="child">
-                    <legend align="center"><b>DECLAREZ NOUS VOTRE PROBLEME !</b></legend>
-                   <form action="https://wa.me/237687043746?" target="_blank"><br>
-                    <input type="text" placeholder="Nom complet" required><br><br>
-                    <input type="email" placeholder="E-mail" required><br><br>
-                    <input type="tel" placeholder="Numéro de téléphone" pattern="[0-9]{9}" title="Un numéro Camerounais à 9 chiffre" required><br><br>
-                    <textarea name="message_utilisateur" id="" cols="50px"rows="5px" placeholder="Décrivez nous votre problème" required style="color: black;"></textarea><br><br>
-                    <input type="submit"><br><br>
+                   <p class="p1">Contactez nous</p>
+                   <form action="#" method="post" ><br>
+                  
+                    <table>
+                      <tr>
+                        <td>Nom :</td>
+                      </tr>
+                      <tr>
+                        <td class="td">
+                          <input type="text" placeholder="Nom complet" name="nom" required>
+                        </td>
+                      </tr>
+                      <tr>
+                        <td> 
+                          E-mail
+                        </td>
+                      </tr>
+                      <tr>
+                        <td class="td">
+                          <input type="email" placeholder="E-mail" name="email" required>
+                        </td>
+                      </tr>
+                      <tr>
+                        <td>Numero de téléphone :</td>
+                      </tr>
+                      <tr>
+                        <td class="td">
+                          <input type="tel" placeholder="Numéro de téléphone" name="tel" pattern="[0-9]{9}" title="Un numéro Camerounais à 9 chiffre" required>
+                        </td>
+                      </tr>
+                      <tr>
+                        <td>Message :</td>
+                      </tr>
+                      <tr>
+                        <td class="td">
+                           <textarea name="message" id="" cols="50px"rows="5px" placeholder="Décrivez nous votre problème" required style="color: black;"></textarea>
+                        </td>
+                      </tr>
+                      <tr>
+                        <td colspan="2" align="center">
+                          <button type="submit" value="Envoyer" name="envoyer" id="input">Envoyer</button>
+                        </td>
+                      </tr>
+                    </table>
+                    
+                             
                    </form>
                 </fieldset>
                 </div>
@@ -36,28 +75,28 @@
                <a href="tel:+237687043746" class="email" target="_blank"> 
             <div class="content"> 
               <img src="image/telephone-number-svgrepo-com.svg" alt="appel" style="width: 40px;
-              height: 50px;"> +237 687 04 37 46 <br>
+              height: 50px;"> <div class="content_content">+237 687 04 37 46</div> <br>
             </div></a>
             <a href="https://wa.me/237687043746?text=bonjouur%20avous%20monsieur%20j'ai%20besoin%20d'aide" target="_blank" class="email">
             <div class="content">
                 <img src="image/whatsapp-color-svgrepo-com.svg" alt="whatsapp"style="width: 40px;
-              height: 50px;">+237 6 87 04 37 46
+              height: 50px;"><div class="content_content">+237 6 87 04 37 46</div>
             </div></a>
             <a href="https://t.me/niatizepro" target="_blank"  class="email">
             <div class="content">
                 <img src="image/telegram-svgrepo-com.svg" alt="telegram"style="width: 40px;
-              height: 50px;"> +237 678 05 91 18
+              height: 50px;"> <div class="content_content">+237 678 05 91 18</div>
             </div></a>
 
             <a href="https://m.me/Dev contact" target="_blank" class="email">
             <div class="content">
                 <img src="image/facebook-color-svgrepo-com.svg" alt="facebook" style="width: 40px;
-              height: 50px; border-radius: 20px;">Dev contact
+              height: 50px; border-radius: 20px;"><div class="content_content">Dev contact</div>
             </div></a>
             <a href="mailto:niatizepro@gmail.com" class="email">
             <div class="content">
                 <img src="image/email-download-svgrepo-com.svg" alt="email"style="width: 40px;
-              height: 50px; border-radius: 20px;">niatizepro@gmail.com
+              height: 50px; border-radius: 20px;"><div class="content_content">niatizepro@gmail.com</div>
             </div></a>
 
 </div>
@@ -78,5 +117,26 @@
     <script src="JS/index.js" defer></script>
     <script src="JS/color_pages.js" defer></script>
     <script src="JS/contact.js"></script>
+    <?php
+
+  if(isset($_POST["envoyer"])&&
+     !empty($_POST['nom'])&&
+     !empty($_POST["email"]) &&
+     !empty($_POST["tel"]) &&
+     !empty($_POST["message"])){
+      $nom = $_POST["nom"];
+      $email = $_POST['email'];
+      $tel =  $_POST['tel'];
+      $message = $_POST["message"];
+      echo'
+<script defer>
+  const input = document.getElementById("input")
+  input.addEventListener("click",(e)=>{
+    e.preventDefault()
+    alert("https://wa.me/237687043746?nom='.$nom.'&&email='.$email.'&&tel='.$tel.'&&message='.$message.'")
+  })
+</script>';
+     }
+?>
 </body>
 </html>

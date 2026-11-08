@@ -1,6 +1,6 @@
 .container{
     width: 100%;
-    height: 77.5vh;
+    height: 800px;
     display: flex;
     justify-content: center;
     align-items: center;
@@ -9,45 +9,67 @@
     color: white;
 }
 input{
-   
+   padding: 15px;
     height: 30px; 
+}
+main{
+    margin-top: 60px;
 }
 input,textarea{
     text-align: left;
     width: 100%;
     border: none;
+    background-color: #1e1e1e2b;
     padding: 5px;
+    font-family: system-ui;
 }
-input[type="submit"]{
-    background-color: rgb(0, 208, 255);
+input{
+    font-size: x-large;
+}
+.color input,.color textarea{
+    background-color: #fbfbfb63;
+    color: white !important;
+}
+button[type="submit"],[type="button"]{
+    background-color: #00d0ff;
+    color: white !important;
     border: none;
-    width: 50%;
-    border-radius: 20px;
+    width: fit-content;
+    border-radius: 10px;
     transform: scale(1);
     transition: 0.5s;
     font-weight: bolder;
     text-align: center;
+    padding: 10px !important;
 }
-input[type="submit"]:hover{
-    box-shadow: 0px 0px 10px 1px gold;
+button[type="submit"]:hover,[type="button"]:hover{
+    box-shadow: 0px 0px 4px 1px gold;
     transform: scale(1.09);
+    background-color: brown;
     transition: 0.5S;
 }
 fieldset,.color fieldset{
     border: none;
-    box-shadow: 0px 0px 3px 3px black;
-    background-color: #00000082;
-    border-radius: 30px;
-    width: 50%;
+    box-shadow: 0px 0px 10px .5px black;
+    background-color: #313131a9;
+    border-radius: 10px;
+    width: fit-content;
     padding: 20px;
     box-sizing: border-box;
+    color: black;
 }
-
-input:focus,textarea:focus{
-    border-color: gold;
-    transform: scale(1.05);
-    transition: 0.5s;
-    border: none;
+fieldset{
+    background-color: #f4efef;
+}
+.p1{
+    text-align: center;
+    font-size: xx-large;
+    font-family: italic;
+    color: #0077ff !important;
+    font-weight: bolder;
+}
+#input{
+    text-align: center !important;
 }
 .contenus{
     width: 100%;
@@ -55,9 +77,25 @@ input:focus,textarea:focus{
     justify-content: space-around;
     align-items: center;
     flex-wrap: wrap;
-    padding: 10px;
+    padding: 20px;
+    gap: 50px;
     color: white;
     box-sizing: border-box;
+    background-color: transparent !important;
+}
+.content{
+    display: flex;
+    flex-direction:column;
+    align-items:center;
+    width: fit-content;
+    width: 100%;
+    padding: 10px;
+    justify-content: space-around;
+    background-color: #eeeaea;
+    border-radius:10px;
+}
+.color .content{
+    background-color: #1e1e1e;
 }
 #contact{
     width: 100%;
@@ -95,7 +133,7 @@ footer{
 }
 .color fieldset{
     box-shadow: 0 0 3px 3px;
-    background-color: #cdc9c998;
+    background-color: #313131a9;
 }
 textarea{
     color: black;
@@ -105,4 +143,9 @@ textarea{
 }
 .color .p{
     color: white;
+}
+.td{
+    padding: 10px !important;
+    display: flex;
+    align-items: start;
 }
