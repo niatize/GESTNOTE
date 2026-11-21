@@ -144,7 +144,6 @@ if (session_status() === PHP_SESSION_NONE) {
                 <div class="logo_name gap">GESTNOTE</div>
             </div>
             <div class="auther" id="auther">
-
             <div class="nav_bar" id="nav_bar" style="background-color: transparent;">
                 <nav id="nav" style="background-color: transparent;">
                     <ul id="ul" class="ul" style="background-color: transparent;">
