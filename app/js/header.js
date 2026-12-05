@@ -44,7 +44,7 @@ user_profile.addEventListener('click',(e)=>{
     }
 })
 user_profile.addEventListener('click',()=>{
-
+ 
 })
 // boutton de retour pour sortir de la page principale
 const back = document.getElementById('back')

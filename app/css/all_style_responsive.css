@@ -9,7 +9,7 @@
         z-index: 100000 !important;
         color: white;
         position: fixed !important;
-        top: 103px !important;                 /* Se positionne directement en dessous du header (80px) */
+        top: 92px !important;                 /* Se positionne directement en dessous du header (80px) */
         right: 0 !important;
         height: calc(100vh - 80px) !important; /* Occupe toute la hauteur restante sous le header */
         width: 320px !important;               /* Largeur fixe et propre */
@@ -190,6 +190,15 @@ main {
         min-height: auto !important;
         height: auto !important;
     }
+
+.content_2{
+    position: relative;
+    top: 30px;
+}
+.content_1{
+    position: relative;
+    top: 30px;
+}
 }
 
 @media (max-width: 375px) {

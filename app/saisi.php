@@ -4,6 +4,7 @@ if (session_status() === PHP_SESSION_NONE) {
 }
 include_once("../data_base.php");
 
+
 if (isset($_SESSION["user_name"]) && isset($_SESSION["profil"])) {
     $user_name = $_SESSION["user_name"];
     $name = $user_name;
@@ -38,6 +39,18 @@ if ($_SERVER["REQUEST_METHOD"] === "POST" && isset($_POST["send"])) {
         $cc = $_POST["cc"];
         $eval = $_POST["eval"];
 
+
+
+            // code qui me permet de determiner le temps afin de me permettre de définir dans que table inserer la note
+            $evaluation = null;
+            $cc_choix = null;
+            if(isset($_POST["evaluation"]) && !empty($_POST["evaluation"])){
+                $n°_eval = $_POST["evaluation"];
+                $evaluation = "eval_".$n°_eval;
+                $cc_choix = "cc_".$n°_eval;
+            }
+
+
         try {
             // 1. Récupération de l'identifiant de la matière
             $sql = $pdo->prepare("SELECT id_mat FROM matiere WHERE nom = :matiere_choisis");
@@ -48,7 +61,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST" && isset($_POST["send"])) {
                 $id_mat = $id_matiere["id_mat"];
 
                 // 2. Préparation de la requête d'insertion d'origine
-                $insert_sql = $pdo->prepare("INSERT INTO notes(id_mat, note_cc, note_eval, id_eleve) 
+                $insert_sql = $pdo->prepare("INSERT INTO notes(id_mat, $cc_choix, $evaluation, id_eleve) 
                                              VALUES(:id_mat, :note_cc, :note_eval, :id_eleve)");
 
                 // 3. Boucle d'insertion par élève
@@ -170,7 +183,7 @@ $structure_json = json_encode($structure_data);
                     <nav id="nav" style="background-color: transparent;">
                         <ul id="ul" class="ul" style="background-color: transparent;">
                             <li class="li"><a href="acceuil_app.php">ACCEUIL</a></li>
-                            <li class="li"><a href="historique.php">HISTORIQUE</a></li>
+                            <li class="li"><a href="administration.php">ADMINISTRATION</a></li>
                             <li class="li"><a href="inscription.php">INSCRIPTIONS D'ÉLÈVES</a></li>
                             <li class="li"><a href="saisi.php" id="a">SAISIR LES NOTES</a></li>
                             <li class="li"><a href="suivis.php">SUIVIS DES NOTES</a></li>
@@ -246,14 +259,14 @@ $structure_json = json_encode($structure_data);
 
                     <div class="barre_sequence_recherche" style="margin-bottom: 15px; display: flex; gap: 20px; align-items: center;">
                         <div style="background-color: transparent;">
-                            <label style="background-color: transparent;" for="sequence_select">SÉQUENCE : </label>
-                            <select style="background-color: transparent;" id="sequence_select" name="sequence" v-model="sequence">
-                                <option value="note_seq1">Séquence N°1</option>
-                                <option value="note_seq2">Séquence N°2</option>
-                                <option value="note_seq3">Séquence N°3</option>
-                                <option value="note_seq4">Séquence N°4</option>
-                                <option value="note_seq5">Séquence N°5</option>
-                                <option value="note_seq6">Séquence N°6</option>
+                            <label style="background-color: transparent;" for="sequence_select">EVALUATION : </label>
+                            <select style="background-color: transparent;" id="sequence_select" name="evaluation" v-model="sequence">
+                                <option value="1">Evaluation N°1</option>
+                                <option value="2">Evaluation N°2</option>
+                                <option value="3">Evaluation N°3</option>
+                                <option value="4">Evaluation N°4</option>
+                                <option value="5">Evaluation N°5</option>
+                                <option value="6">Evaluation N°6</option>
                             </select>
                         </div>
 
@@ -292,7 +305,7 @@ $structure_json = json_encode($structure_data);
                                            @input="validerNote(eleve, 'cc')" 
                                            placeholder="ex: 14" 
                                            style="text-align: center;" 
-                                           required>
+                                           >
                                 </td>
                                 <td>
                                     <input type="text" 
@@ -301,7 +314,7 @@ $structure_json = json_encode($structure_data);
                                            @input="validerNote(eleve, 'eval')" 
                                            placeholder="ex: 12" 
                                            style="text-align: center;" 
-                                           required>
+                                            >
                                 </td>
                                 <td align="center" style="font-weight: bold; color: #1d4ed8;">
                                     {{ calculerNoteSequence(eleve.cc, eleve.eval) }}

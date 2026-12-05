@@ -15,6 +15,11 @@ if (session_status() === PHP_SESSION_NONE) {
         $user_name = "Mon profil";
     }
 
+    // récupération du get de l'utilisateur afin de charger la page:
+    if(isset($_GET["compte"]) && !empty($_GET["compte"])){
+
+    }
+
 
 
 ?>
@@ -23,10 +28,11 @@ if (session_status() === PHP_SESSION_NONE) {
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Historique de realisation</title>
+    <title>Administration</title>
     <link rel="stylesheet" href="css/all_style.css">
     <link rel="stylesheet" href="css/all_style_responsive.css">
     <link rel="stylesheet" href="css/acceuil.css">
+    <link rel="stylesheet" href="css/administration.css">
     <script src="js/header.js" defer></script>
     <script src="js/color.js" defer></script>
 </head>
@@ -46,7 +52,7 @@ if (session_status() === PHP_SESSION_NONE) {
                     <ul id="ul" class="ul" style="background-color: transparent;">
                         <li id="li" class="li"><a href="acceuil_app.php"style="background-color: transparent;">ACCEUIL</a></li>
                         <li class="li"><a href="historique.php" id="a"  style="background-color: transparent;">ADMINISTRATION</a></li>
-                        <li class="li"><a href="inscription.php"style="background-color: transparent;">INSCRIPTIONS D'ÉLÈVES</a></li>
+                        <li class="li"><a href="administration.php"style="background-color: transparent;">INSCRIPTIONS D'ÉLÈVES</a></li>
                         <li class="li"><a href="#" style="background-color: transparent;">SAISIR LES NOTES</a></li>
                         <li class="li"><a href="suivis.php" style="background-color: transparent;">SUIVIS DES NOTES</a></li>
                         <li class="li"><a href="inprimer.php" style="background-color: transparent;">IMPRIMER</a></li>
@@ -69,12 +75,22 @@ if (session_status() === PHP_SESSION_NONE) {
     </header>
     <main id="main">
         <?php include 'div_2.php'; ?>
+        <!-- la table des matières -->
+         
         <div class="content_1" id="content_1">
 
-        <h1>Hello word !!!</h1>
-        
+            <div class="dashboad">
+                <div class="dash_content">
+                    <a href="#?nom=compte" class="dash_a">Comptes</a>
+                </div>
+            </div>
 
         </div>
+
+        <!-- Le menue d'affichage -->
+         <div class="affiche_card">
+
+         </div>
         <br>
     </main>
 

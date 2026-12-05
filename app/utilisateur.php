@@ -104,16 +104,49 @@ if($_SERVER['REQUEST_METHOD']=='POST' && isset($_POST['submit'])){
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Inscription</title>
+    <title>Comptes</title>
     <link rel="stylesheet" href="css/header_footer.css">
     <link rel="stylesheet" href="css/header_responsive copy.css">
     <link rel="stylesheet" href="css/inscription.css">
     <link rel="stylesheet" href="css/contact.css">
 </head>
 <body>
-     <header>
-        <?php require_once("header.php") ?>
-     </header>
+    <header>
+        <div class="header_parent">
+            <div class="headerlogo">
+                <span class="logo_div gap">
+                    <img src="../image/logo.png" class="logo" alt="">
+                </span>
+                <div class="logo_name gap">GESTNOTE</div>
+            </div>
+            <div class="auther" id="auther">
+
+            <div class="nav_bar" id="nav_bar" style="background-color: transparent;">
+                <nav id="nav" style="background-color: transparent;">
+                    <ul id="ul" class="ul" style="background-color: transparent;">
+                        <li id="li" class="li"><a href="acceuil_app.php"style="background-color: transparent;">ACCEUIL</a></li>
+                        <li class="li"><a href="historique.php" id="a"  style="background-color: transparent;">ADMINISTRATION</a></li>
+                        <li class="li"><a href="administration.php"style="background-color: transparent;">INSCRIPTIONS D'ÉLÈVES</a></li>
+                        <li class="li"><a href="#" style="background-color: transparent;">SAISIR LES NOTES</a></li>
+                        <li class="li"><a href="suivis.php" style="background-color: transparent;">SUIVIS DES NOTES</a></li>
+                        <li class="li"><a href="inprimer.php" style="background-color: transparent;">IMPRIMER</a></li>
+                        <li class="li"><a href="parent.php" style="background-color: transparent;">RESULTAT</a></li>
+                    </ul>
+                </nav>
+            </div>
+            <div class="user_profile" id="user_profile" style="background-color: transparent;">
+                <div class="user_logo" style="background-color: transparent;"><img src="<?php echo htmlspecialchars("../".$profil) ?>" class="logo_profile" alt="" style="background-color: transparent;" na></div>
+                <div class="user_name" style="background-color: transparent;"><?php echo $user_name; ?></div>
+            </div>
+            </div>
+            <div class="menue_burger" id="menue_burger">
+                <div class="burger" id="burger_1"></div>
+                <div class="burger" id="burger_2"></div>
+                <div class="burger" id="burger_3"></div>
+            </div>
+
+        </div>
+    </header>
      <main class="container">
                <form action="" method="post" enctype="multipart/form-data">
                     <div class="parent" id="div_1">
@@ -239,10 +272,10 @@ if($_SERVER['REQUEST_METHOD']=='POST' && isset($_POST['submit'])){
     </footer>
 
 
-    <script src="JS/header.js" defer></script>
-    <script src="JS/index.js" defer></script>
-    <script src="JS/color_pages.js" defer></script>
-    <script src="JS/inscription.js"></script>
+    <script src="../JS/header.js" defer></script>
+    <script src="../JS/index.js" defer></script>
+    <script src="../JS/color_pages.js" defer></script>
+    <script src="/JS/utilisateur.js"></script>
 </body>
 </body>
 </html>

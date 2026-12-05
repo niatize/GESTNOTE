@@ -71,6 +71,12 @@ if ($classe_en_cour && $classe_en_cour !== 'Veuillez sélectionner l\'une des cl
         $sql->execute(['nom' => $classe_en_cour]);
         $liste_des_eleves = $sql->fetchAll(PDO::FETCH_ASSOC);
 
+
+            // changement de du trimestre en fonction du choix de l'utilisateu
+            $evaluation = "eval_1";
+            if(isset($_POST["evaluation"]) && !empty($_POST["evaluation"])){
+                $evaluation = $_POST["evaluation"];
+            }
         // Analyse détaillée matière par matière
         foreach ($matieres_list as $mat) {
             $id_mat = $mat['id_mat'];
@@ -82,7 +88,7 @@ if ($classe_en_cour && $classe_en_cour !== 'Veuillez sélectionner l\'une des cl
 
             foreach ($liste_des_eleves as $eleve) {
                 // Vérification si la note existe
-                $sql = $pdo->prepare('SELECT COUNT(*) FROM notes WHERE id_eleve = :id_eleve AND id_mat = :id_mat AND note_seq IS NOT NULL');
+                $sql = $pdo->prepare("SELECT COUNT(*) FROM notes WHERE id_eleve = :id_eleve AND id_mat = :id_mat AND $evaluation IS NOT NULL AND $evaluation != '' ");
                 $sql->execute([
                     'id_eleve' => $eleve['id_eleve'],
                     'id_mat'   => $id_mat
@@ -120,10 +126,10 @@ $vue_data = [
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Suivi des bulletins - GESTNOTE</title>
-    <link rel="stylesheet" href="css/all_style.css">
-    <link rel="stylesheet" href="css/all_style_responsive.css">
     <link rel="stylesheet" href="css/suivis.css">
     <link rel="stylesheet" href="css/saisis.css">
+    <link rel="stylesheet" href="css/all_style.css">
+    <link rel="stylesheet" href="css/all_style_responsive.css">
     
     <script src="js/vue.global.js"></script>
     <script src="js/header.js" defer></script>
@@ -143,7 +149,7 @@ $vue_data = [
                     <nav id="nav" style="background-color: transparent;">
                         <ul id="ul" class="ul" style="background-color: transparent;">
                             <li class="li"><a href="acceuil_app.php">ACCEUIL</a></li>
-                            <li class="li"><a href="historique.php">HISTORIQUE</a></li>
+                            <li class="li"><a href="administration.php">ADMINISTRATION</a></li>
                             <li class="li"><a href="inscription.php">INSCRIPTIONS D'ÉLÈVES</a></li>
                             <li class="li"><a href="saisi.php">SAISIR LES NOTES</a></li>
                             <li class="li"><a href="suivis.php" id="a">SUIVIS DES NOTES</a></li>
@@ -156,7 +162,7 @@ $vue_data = [
                     <div class="user_logo" style="background-color: transparent;">
                         <img src="<?php echo htmlspecialchars("../".$profil); ?>" class="logo_profile" alt="Profil">
                     </div>
-                    <div class="user_name" style="background-color: transparent;"><?php echo htmlspecialchars($user_name); ?></div>
+                    <div class="user_name" style="background-color: transparent;" id="name_user"><?php echo htmlspecialchars($user_name).'<sub style="background-color:transparent !important; color:blue;height:fit-content;width:fit-content" id="sub">﹀</sub>'; ?></div>
                 </div>
             </div>
             <div class="menue_burger" id="menue_burger">
@@ -194,12 +200,18 @@ $vue_data = [
                     <span class="span_title">Filtres et Recherche</span>
                     <div class="filtres_grid">
                         <div class="filtre_item">
-                            <label>Trimestre :</label>
-                            <select v-model="selectedTrimestre">
-                                <option value="Trimestre 1">Trimestre 1</option>
-                                <option value="Trimestre 2">Trimestre 2</option>
-                                <option value="Trimestre 3">Trimestre 3</option> 
-                            </select>
+                            <label>Séquence :</label>
+                            <form action="#" method="post" id="form">
+                                <select v-model="selectedTrimestre" name="evaluation">
+                                    <option read>Choisir unne valeur</option>
+                                    <option value="eval_1" onclick="send()">evaluation 1</option>
+                                    <option value="eval_2" onclick="send()">evaluation 2</option>
+                                    <option value="eval_3" onclick="send()">evaluation 3</option> 
+                                    <option value="eval_4" onclick="send()">evaluation 4</option>
+                                    <option value="eval_5" onclick="send()">evaluation 5</option>
+                                    <option value="eval_6" onclick="send()">evaluation 6</option> 
+                                </select>
+                            </form>
                         </div>
 
                         <div class="filtre_item">
@@ -335,6 +347,19 @@ $vue_data = [
     </footer>
 
     <script>
+
+                    //gestion de l'action du click sur le nom d'utilisateur
+                    let name_user = document.getElementById('name_user')
+                    name_user.addEventListener('click',()=>{
+                        let sub = document.getElementById('sub');
+                        sub.textContent = "︿"
+                    })
+
+                        //gestion d'affichage des résultats celon le le choix du trimestre
+                        function send(){
+                            let form = document.getElementById('form')
+                            form.submit()
+                        }
         const initialData = <?php echo json_encode($vue_data); ?>;
 
         const { createApp } = Vue;

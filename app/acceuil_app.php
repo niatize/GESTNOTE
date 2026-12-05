@@ -50,7 +50,7 @@ if (isset($_SESSION["profil"]) && !empty($_SESSION["profil"])) {
                 <nav id="nav" style="background-color: transparent;">
                     <ul id="ul" class="ul" style="background-color: transparent;">
                         <li id="li" class="li"><a href="acceuil_app.php" id="a" style="background-color: transparent;">ACCEUIL</a></li>
-                        <li class="li"><a href="historique.php" style="background-color: transparent;">ADMINISTRATION</a></li>
+                        <li class="li"><a href="administration.php" style="background-color: transparent;">ADMINISTRATION</a></li>
                         <li class="li"><a href="inscription.php"style="background-color: transparent;">INSCRIPTIONS D'ÉLÈVES</a></li>
                         <li class="li"><a href="#" style="background-color: transparent;">SAISIR LES NOTES</a></li>
                         <li class="li"><a href="suivis.php" style="background-color: transparent;">SUIVIS DES NOTES</a></li>
@@ -168,7 +168,7 @@ if (isset($_SESSION["profil"]) && !empty($_SESSION["profil"])) {
             <!-- NOUVELLE SECTION : Annonces & Mises à jour -->
             <section class="news_section">
                 <div class="news_box">
-                    <h3>📢 Information & Calendrier</h3>
+                    <h3>Information & Calendrier</h3>
                     <p>Pensez à finaliser la saisie des notes avant la clôture de la séquence en cours. Pour toute assistance technique sur la plateforme, contactez l'administrateur système.</p>
                 </div>
             </section>
