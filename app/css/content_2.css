@@ -1,0 +1,39 @@
+.content_2 .logout_zone {
+    width: 100%;
+    padding: 15px 20px;
+    margin-top: 10px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.content_2 .logout_action {
+    background-color: var(--primary-color, #0056b3);
+    color: var(--card-bg, #ffffff);
+    border-radius: var(--radius, 12px);
+    box-shadow: var(--shadow, 0 4px 15px rgba(0, 0, 0, 0.08));
+    padding: 12px 24px;
+    font-weight: 600;
+    cursor: pointer;
+    text-align: center;
+    transition: background-color 0.3s ease, transform 0.2s ease, box-shadow 0.3s ease;
+}
+
+.content_2 .logout_action:hover {
+    background-color: var(--primary-hover, #0037ff) !important;
+    color: var(--card-bg, #ffffff);
+    box-shadow: 0 6px 18px rgba(0, 55, 255, 0.25);
+    transform: none !important;
+}
+
+/* Adaptation au thème sombre (.black) */
+.black .content_2 .logout_action {
+    background-color: var(--header, #0f172a);
+    color: var(--h1, #04C5F5);
+    border: 1px solid var(--primary-color, #0056b3);
+}
+
+.black .content_2 .logout_action:hover {
+    background-color: var(--primary-color, #0056b3);
+    color: var(--card-bg, #ffffff);
+}

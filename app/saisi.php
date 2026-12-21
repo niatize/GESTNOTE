@@ -1,9 +1,8 @@
-<?php    
+<?php
 if (session_status() === PHP_SESSION_NONE) {
     session_start();
 }
 include_once("../data_base.php");
-
 
 if (isset($_SESSION["user_name"]) && isset($_SESSION["profil"])) {
     $user_name = $_SESSION["user_name"];
@@ -28,8 +27,14 @@ try {
 // TRAITEMENT DU FORMULAIRE : CONSERVATION DE LA REQUÊTE D'INSERTION D'ORIGINE
 // =========================================================================
 $message_script = "";
+$sequences_autorisees = ['1', '2', '3', '4', '5', '6'];
+
 if ($_SERVER["REQUEST_METHOD"] === "POST" && isset($_POST["send"])) {
-    if (
+    $seq_choisie = isset($_POST["evaluation"]) ? trim((string) $_POST["evaluation"]) : '';
+
+    if (empty($seq_choisie) || !in_array($seq_choisie, $sequences_autorisees, true)) {
+        $message_script = '<script>alert("Veuillez choisir une séquence (1 à 6) avant de soumettre le formulaire.");</script>';
+    } elseif (
         isset($_POST["matiere_choisis"]) && !empty($_POST["matiere_choisis"]) &&
         isset($_POST["nom_eleve"]) && !empty($_POST["nom_eleve"]) &&
         isset($_POST["cc"]) && isset($_POST["eval"])
@@ -39,17 +44,10 @@ if ($_SERVER["REQUEST_METHOD"] === "POST" && isset($_POST["send"])) {
         $cc = $_POST["cc"];
         $eval = $_POST["eval"];
 
-
-
-            // code qui me permet de determiner le temps afin de me permettre de définir dans que table inserer la note
-            $evaluation = null;
-            $cc_choix = null;
-            if(isset($_POST["evaluation"]) && !empty($_POST["evaluation"])){
-                $n°_eval = $_POST["evaluation"];
-                $evaluation = "eval_".$n°_eval;
-                $cc_choix = "cc_".$n°_eval;
-            }
-
+        // Détermination des colonnes selon la séquence choisie
+        $num_eval = $seq_choisie;
+        $evaluation = "eval_" . $num_eval;
+        $cc_choix = "cc_" . $num_eval;
 
         try {
             // 1. Récupération de l'identifiant de la matière
@@ -252,15 +250,17 @@ $structure_json = json_encode($structure_data);
             <!-- Zone de saisie des notes -->
             <div id="insertion_de_note" v-if="classeActive && matiereActive && elevesActuels.length > 0">
                 
-                <form action="" method="post">
+                <form action="" method="post" @submit.prevent="verifierSoumission">
                     <!-- Données masquées envoyées à PHP -->
                     <input type="hidden" name="classe_en_cours" :value="classeActive">
                     <input type="hidden" name="matiere_choisis" :value="matiereActive">
+                    <input type="hidden" name="send" value="1">
 
                     <div class="barre_sequence_recherche" style="margin-bottom: 15px; display: flex; gap: 20px; align-items: center;">
                         <div style="background-color: transparent;">
                             <label style="background-color: transparent;" for="sequence_select">EVALUATION : </label>
-                            <select style="background-color: transparent;" id="sequence_select" name="evaluation" v-model="sequence">
+                            <select style="background-color: transparent;" id="sequence_select" name="evaluation" v-model="sequence" required>
+                                <option value="" disabled>-- Choisir une séquence --</option>
                                 <option value="1">Evaluation N°1</option>
                                 <option value="2">Evaluation N°2</option>
                                 <option value="3">Evaluation N°3</option>
@@ -324,7 +324,7 @@ $structure_json = json_encode($structure_data);
                     </table>
 
                     <div class="submit_div" style="margin-top: 15px;">
-                        <button type="submit" name="send" class="btn-submit">
+                        <button type="submit" name="send" class="btn-submit" :disabled="!sequenceValide">
                             <svg style="color: white" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="blue" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                                 <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/>
                                 <polyline points="17 21 17 13 7 13 7 21"/>
@@ -353,10 +353,13 @@ $structure_json = json_encode($structure_data);
                     classeActive: '',
                     matiereActive: '',
                     recherche: '',
-                    sequence: 'note_seq1'
+                    sequence: '1'
                 };
             },
             computed: {
+                sequenceValide() {
+                    return ['1', '2', '3', '4', '5', '6'].includes(String(this.sequence));
+                },
                 matieresDisponibles() {
                     if (this.classeActive && this.structure[this.classeActive]) {
                         return this.structure[this.classeActive].matieres || [];
@@ -376,6 +379,15 @@ $structure_json = json_encode($structure_data);
                 }
             },
             methods: {
+                verifierSoumission(event) {
+                    if (!this.sequenceValide) {
+                        alert("Veuillez d'abord choisir une séquence avant d'enregistrer les notes.");
+                        return;
+                    }
+                    if (event && event.target) {
+                        event.target.submit();
+                    }
+                },
                 selectionnerClasse(nomClasse) {
                     this.classeActive = nomClasse;
                     const mats = this.structure[nomClasse].matieres;
@@ -410,6 +422,9 @@ $structure_json = json_encode($structure_data);
                 }
             },
             mounted() {
+                if (!this.sequenceValide) {
+                    this.sequence = '1';
+                }
                 const premieresClasses = Object.keys(this.structure);
                 if (premieresClasses.length > 0) {
                     this.selectionnerClasse(premieresClasses[0]);

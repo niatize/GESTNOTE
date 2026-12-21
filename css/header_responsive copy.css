@@ -134,7 +134,7 @@ li{
 }
 .header_box_2{
     position: absolute;
-    top: 16.5vh;
+    top: 70px;
     right: 0;
     height: 94vh;
 } 
@@ -142,7 +142,7 @@ li{
 @media (max-width:800px) {
 .header_box_2{
     position: absolute;
-    top: 103px;
+    top: 78px;
     right: 0;
 } 
 #header_box_1{
@@ -171,7 +171,7 @@ li{
 .header_box_2{
     width: 70%;
     position: absolute;
-    top: 16.1vh;
+    top: 76px !important;
     right: 0;
 } 
 .logo{
@@ -190,7 +190,7 @@ li{
     }
 .header_box_2{
     position: absolute;
-    top: 13.4vh;
+    top: 60px;
     right: 0;
     width: 70%;
 }
@@ -203,7 +203,7 @@ li{
 }
 .header_box_2{
     position: absolute;
-    top: 10.5vh;
+    top: 60px;
     right: 0;
     width: 70%;
 }

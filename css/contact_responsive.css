@@ -3,7 +3,7 @@ input,textarea{
     width: 100%;
 }
 .container{
-    width: 100%;
+    width: 50%;
     height: 79vh;
     display: flex;
     justify-content: center;
@@ -20,5 +20,16 @@ input,textarea{
 .contenus{
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+}
+#form{
+    width: 90%;
+}
+#input{
+    font-size: larger;
+}
+.contenus{
+    display: inline-flex;
+    flex-wrap: wrap;
+    width: fit-content;
 }
 }

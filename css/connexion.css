@@ -7,11 +7,17 @@
 }
 fieldset{
     padding: 20px;
-    backdrop-filter: blur(100px);
+    backdrop-filter: blur(20px);
     background-color: #252424;
     border: none;
     border-radius: 10px;
     box-shadow: none !important;
+}
+main{
+   background: linear-gradient(to left,#00000080, #00000080),url("../image/logo2.png");
+    background-position: center ;
+    background-size: cover;
+    background-repeat: no-repeat;
 }
 input{
     width: 100%;

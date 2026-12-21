@@ -8,7 +8,7 @@ $dbname = 'GestNote';
         //le nim utilisateur
 $username = 'niatize';
         //son mot de passe
-$password = 'niatizekempajoyce2008';
+$password = 'niatize2008';
 
 try {   //instruction d'envoie de la connexion a la base de donnée
     $pdo = new PDO("mysql:host=$host;dbname=$dbname;charset=utf8", $username, $password);

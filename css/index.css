@@ -2,8 +2,6 @@
 .img{
     animation: op 2s infinite linear ;
 }
-
-
 .img{
     width: 40%;
     object-fit: cover;

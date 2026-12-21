@@ -3,16 +3,17 @@
         width: 100%;
     }
     .child{
-    width: 35%;
+    width: 30%;
     font-size: 1.3vw;
     }
     h3{
-        font-size: 1.5vw;
+        font-size: 2vw;
     }
 }
 @media (max-width:500px) {
     .child{
-        width: 70%;
+        width: 50%;
+        font-size: 3vw;
     }
     h1{
         font-size: 20px;
@@ -21,12 +22,15 @@
         height: 30vh;
     }
     .child{
-        width: 98%;
+        width: 68%;
         text-align: left;
+    }
+    h3{
+        font-size: 5vw;
     }
 }
 @media (max-width:300px) {
     .child{
-        width: 98%;
+        width: 68%;
     }
 }

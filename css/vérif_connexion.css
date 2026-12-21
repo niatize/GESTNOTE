@@ -75,3 +75,9 @@ legend{
 .color legend{
     background-color: transparent;
 }
+main{
+   background: linear-gradient(to left,#00000080, #00000080),url("../image/logo2.png");
+    background-position: center ;
+    background-size: cover;
+    background-repeat: no-repeat;
+}

@@ -8,6 +8,7 @@
         "ark-platforms-inc.ark-live-server",
         "brapifra.phpserver",
         "zhouzhipeng.liveserverpp",
-        "bmewburn.vscode-intelephense-client"
+        "bmewburn.vscode-intelephense-client",
+        "qwtel.sqlite-viewer"
     ]
 }

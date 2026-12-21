@@ -26,7 +26,6 @@ header{
     padding: 10px;
     background-color: var(--header_and_footer);
     box-sizing: border-box;
-    box-shadow: 0 0 3Px 1px;
     height: 80px;
 }
 .logo{
@@ -185,8 +184,4 @@ footer{
 }
 #a:hover{
     box-shadow: none;
-}
-.color footer{
-
-    box-shadow: 0 0 3Px 1px white;
 }
