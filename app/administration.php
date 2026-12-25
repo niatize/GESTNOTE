@@ -38,6 +38,7 @@ if (session_status() === PHP_SESSION_NONE) {
     <script src="js/vue.global.js"></script>
     <script src="js/header.js" defer></script>
     <script src="js/color.js" defer></script>
+    <script src="js/vue.global.js"></script>
 </head>
 <body>
     <header>

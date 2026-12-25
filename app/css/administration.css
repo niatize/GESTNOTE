@@ -49,11 +49,13 @@ p{
 .affiche_card{
     position: absolute;
     right: 0;
-    top: 80px;
-    width: 70%;
-    min-width: 1270px;
+    top: 78px;
+    width: 80%;
     height: 83vh;
     padding: 10px;
     overflow-y: scroll;
     scroll-behavior: smooth;
+}
+.affiche_card_content{
+    color: white !important;
 }
