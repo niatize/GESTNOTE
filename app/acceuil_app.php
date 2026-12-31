@@ -60,7 +60,7 @@ if (isset($_SESSION["profil"]) && !empty($_SESSION["profil"])) {
                 </nav>
             </div>
             <div class="user_profile" id="user_profile" style="background-color: transparent;">
-                <div class="user_logo" style="background-color: transparent;"><img src="<?php echo htmlspecialchars("../".$profil) ?>" class="logo_profile" alt="" style="background-color: transparent;" na></div>
+                <div class="user_logo" style="background-color: transparent;"><img src="<?php echo htmlspecialchars($profil) ?>" class="logo_profile" alt="" style="background-color: transparent;" na></div>
                 <div class="user_name" style="background-color: transparent;"><?php echo $user_name; ?></div>
             </div>
             </div>

@@ -3,14 +3,14 @@
 if (session_status() === PHP_SESSION_NONE) {
     session_start();
 }
-        include_once'../data_base.php';
+        include_once '../data_base.php';
         if(isset($_SESSION['name']) && !empty($_SESSION['name'])){
             $name = $_SESSION['name'];
             if(isset($_POST['classe']) && isset($_POST['matiere']) && !empty($_POST["matiere"]) && !empty($_POST["classe"])){
                 $classes = $_POST['classe'];
                 $matieres = $_POST['matiere'];
-                $classes = implode('+ ',$classes);
-                $matieres = implode('+ ',$matieres);
+                $classes = implode(' + ', $classes);
+                $matieres = implode(' + ', $matieres);
                 try{
                     $sql = $pdo->prepare("UPDATE user SET classes = :classes, matieres = :matieres WHERE full_name = :full_name");
                     $sql->execute([
@@ -18,8 +18,8 @@ if (session_status() === PHP_SESSION_NONE) {
                         "matieres"=>$matieres,
                         "full_name"=>$name
                     ]);
-                    echo "<script>alert('création de compte réussis')</script>";
-                    header("location: ../connexion.php");
+                    header('Location: ../connexion.php');
+                    exit;
                 }catch(PDOException $e){
                     die("ERROR :  ".$e->getMessage()." ligne".$e->getLine());
                 }
@@ -34,14 +34,52 @@ if (session_status() === PHP_SESSION_NONE) {
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>choix des classes avec matières</title>
+    <link rel="stylesheet" href="css/all_style.css">
+    <link rel="stylesheet" href="css/all_style_responsive.css">
+    <link rel="stylesheet" href="css/acceuil.css">
+    <link rel="stylesheet" href="css/administration.css">
+    <link rel="stylesheet" href="css/admin_responsive.css">
     <link rel="stylesheet" href="css/mat_peof.css">
-    <link rel="stylesheet" href="../css/header_footer.css">
-    <link rel="stylesheet" href="../css/header_responsive copy.css">
-    <link rel="stylesheet" href="../css/contact.css">
+    <script src="js/vue.global.js"></script>
+    <script src="js/header.js" defer></script>
+    <script src="js/color.js" defer></script>
 </head>
-<body>
+<body>  
     <header>
-        <?php require_once'../header.php' ?>
+        <div class="header_parent">
+            <div class="headerlogo">
+                <span class="logo_div gap">
+                    <img src="../image/logo.png" class="logo" alt="">
+                </span>
+                <div class="logo_name gap">GESTNOTE</div>
+            </div>
+            <div class="auther" id="auther">
+
+            <div class="nav_bar" id="nav_bar" style="background-color: transparent;">
+                <nav id="nav" style="background-color: transparent;">
+                    <ul id="ul" class="ul" style="background-color: transparent;">
+                        <li id="li" class="li"><a href="acceuil_app.php"style="background-color: transparent;">ACCEUIL</a></li>
+                        <li class="li"><a href="administration.php" id="a"  style="background-color: transparent;">ADMINISTRATION</a></li>
+                        <li class="li"><a href="inscription.php"style="background-color: transparent;">INSCRIPTIONS D'ÉLÈVES</a></li>
+                        <li class="li"><a href="#" style="background-color: transparent;">SAISIR LES NOTES</a></li>
+                        <li class="li"><a href="suivis.php" style="background-color: transparent;">SUIVIS DES NOTES</a></li>
+                        <li class="li"><a href="inprimer.php" style="background-color: transparent;">IMPRIMER</a></li>
+                        <li class="li"><a href="parent.php" style="background-color: transparent;">RESULTAT</a></li>
+                    </ul>
+                </nav>
+            </div>
+            <div class="user_profile" id="user_profile" style="background-color: transparent;">
+                <div class="user_logo" style="background-color: transparent;"><img src="<?php echo htmlspecialchars($profil) ?>" class="logo_profile" alt="" style="background-color: transparent;" na></div>
+                <div class="user_name" style="background-color: transparent;"><?php echo $user_name; ?></div>
+            </div>
+            </div>
+            <div class="menue_burger" id="menue_burger">
+                <div class="burger" id="burger_1"></div>
+                <div class="burger" id="burger_2"></div>
+                <div class="burger" id="burger_3"></div>
+            </div>
+
+        </div>
     </header>
 
     <div class="container">
@@ -56,13 +94,13 @@ if (session_status() === PHP_SESSION_NONE) {
                         <tbody id="tbody">
                             <tr>
                                <td> <label for="classe_1" style=" color:black;">Classe:</label><input type="search" name="classe[]" id="classe_1"placeholder="Entrer la classe" list="classes_list" required></td>
-                               <td> <label for="matière_1"style=" color:black;">Matières:</label><input type="search" name="matiere[]" id="matière_1" placeholder="Entrer les matières" class="matiere" required></td>
+                               <td> <label for="matière_1"style=" color:black;">Matières:</label><input type="search" name="matiere[]" id="matière_1" placeholder="Choisir les matières" class="matiere" readonly required></td>
                             </tr>
                         </tbody>
                     </table>
                     <div class="form_sub">
-                            <td><button type="button" id="retour">RETOUT</button></td>
-                            <td><button type="submit" id="enregistrer">ENREGISTRER</button></td>
+                        <button type="button" id="retour">RETOUR</button>
+                        <button type="submit" id="enregistrer">SUIVANT</button>
                     </div>
                 </form>
             </fieldset>
@@ -224,6 +262,7 @@ if (session_status() === PHP_SESSION_NONE) {
                                             
                                             <div class="div" id="select_div_matiere" style="position: relative;">
                                                 <div class="seach">
+                                                            <button type="button" id="retour_matiere" title="Fermer la sélection des matières" aria-label="Retour">&#8592;</button>
                                                             <input type="search" id="search_button_matiere" class="input_search" placeholder="Rechercher une matière..." list="matieres_options">
                                                             <button class="input_submit research" type="button" id="search_submit_matiere">Chercher...</button>
                                         <!-- Datalist principale des matières -->
@@ -672,12 +711,6 @@ if (session_status() === PHP_SESSION_NONE) {
                                         </section>
                                     </div>
 
-    <footer style="position: absolute; bottom:0;">
-        <p align="center">
-            <span style="color: #00a2ff;font-weight: bolder">GESTNOTE</span> — Douala-Cameroun
-
-                © create by NI PRO DEV 
-        </p>
-    </footer>
+    
 </body>
 </html>

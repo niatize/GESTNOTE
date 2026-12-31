@@ -145,11 +145,11 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST' && isset($_POST['submit'])) {
                                         $statut === "Élève"
                                     ) {
 
-                                        header('location: connexion.php');
+                                        header('location: ../connexion.php');
 
                                     } else if ($statut === "Professeur") {
 
-                                        header("location: app/matière_prof.php");
+                                        header("location: matière_prof.php");
                                     }
 
                                     exit();
@@ -646,7 +646,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST' && isset($_POST['submit'])) {
                         class="btn_submit"
                     >
 
-                        Créer le compte
+                        Suivant
 
                     </button>
 

@@ -51,7 +51,7 @@
         <div class="verif_container">
             <fieldset>
                 <legend style="border:none" align="center">
-                    <img src="<?php echo htmlspecialchars($logo)  ?>" name="user_profile" class="image" alt="">
+                    <img src="<?php echo htmlspecialchars("app/".$logo)  ?>" name="user_profile" class="image" alt="">
                 </legend>
                 <p id="ferif_message"></p>
                 <form action="#" method="post" align="center" id="form">

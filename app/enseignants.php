@@ -490,7 +490,7 @@ try {
 
                     <img
                         v-if="enseignantSelectionne.profil"
-                        :src="'../' + enseignantSelectionne.profil"
+                        :src="enseignantSelectionne.profil"
                         alt="Profil"
                     >
 

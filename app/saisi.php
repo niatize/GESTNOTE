@@ -192,7 +192,7 @@ $structure_json = json_encode($structure_data);
                 </div>
                 <div class="user_profile" id="user_profile" style="background-color: transparent;">
                     <div class="user_logo" style="background-color: transparent;">
-                        <img src="<?php echo htmlspecialchars("../" . $profil) ?>" class="logo_profile" alt="" style="background-color: transparent;">
+                        <img src="<?php echo htmlspecialchars( $profil) ?>" class="logo_profile" alt="" style="background-color: transparent;">
                     </div>
                     <div class="user_name" style="background-color: transparent;"><?php echo htmlspecialchars($user_name); ?></div>
                 </div>
